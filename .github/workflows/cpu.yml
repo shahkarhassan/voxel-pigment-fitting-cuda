@@ -1,0 +1,27 @@
+name: Voxel pigment CPU checks
+
+on:
+  push:
+    paths:
+      - "fit.cu"
+      - "preview.py"
+      - "Makefile"
+      - ".github/workflows/cpu.yml"
+  pull_request:
+    paths:
+      - "fit.cu"
+      - "preview.py"
+      - "Makefile"
+      - ".github/workflows/cpu.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify CPU reference
+        run: make test-cpu
